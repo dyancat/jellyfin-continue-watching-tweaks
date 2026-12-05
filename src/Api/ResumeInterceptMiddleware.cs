@@ -250,6 +250,17 @@ public class ResumeInterceptMiddleware
             .OrderByDescending(item => sortDateByItemId[item.Id])
             .ToList();
 
+        // The list is ordered newest first, so the first episode seen for a series is the one to keep.
+        if (pluginConfiguration.OneEntryPerSeries)
+        {
+            var seenSeriesIds = new HashSet<Guid>();
+            mergedItems = mergedItems
+                .Where(item => item is not Episode episode
+                               || episode.SeriesId == Guid.Empty
+                               || seenSeriesIds.Add(episode.SeriesId))
+                .ToList();
+        }
+
         _logger.LogDebug(
             "[ContinueWatchingTweaks] {Path}: {ContinueWatchingCount} continue-watching + {NextUpCount} next-up = {TotalCount} total",
             context.Request.Path, continueWatchingItems.Count, nextUpItems.Count, mergedItems.Count);
