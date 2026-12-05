@@ -10,4 +10,5 @@ public class PluginConfiguration : BasePluginConfiguration
     public bool HideNextUpForSeriesInProgress { get; set; } = true;
     public bool SortNextUpByEpisodeAddedDate { get; set; } = true;
     public bool RequireFinishedEpisodeForNextUp { get; set; } = true;
+    public bool OneEntryPerSeries { get; set; } = true;
 }

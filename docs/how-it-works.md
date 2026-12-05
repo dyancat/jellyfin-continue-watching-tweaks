@@ -35,6 +35,8 @@ Non-video requests (e.g. `mediaTypes=Audio`) are passed through untouched to pre
 
 A series is tracked by its `SeriesId`. If an episode from a given series is already in Continue Watching, any Next Up episode for that same series is skipped. This prevents a show from appearing twice when you have a paused episode and the next episode is also queued.
 
+With `OneEntryPerSeries` enabled (the default), the merged list is also reduced to a single entry per series. Several episodes of one series can be in progress at once, for example after skipping ahead. Only the entry with the most recent sort date is kept.
+
 ## UserData Handling
 
 Next Up items have their `PlaybackPositionTicks` and `PlayedPercentage` explicitly zeroed in the response. This prevents clients from rendering a fake progress bar on episodes that haven't been started yet.
